@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart & Booking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .cart-box, .book-box {
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      width: 300px;
+    }
+
+    .cart-items {
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      color: red;
+      font-size: 14px;
+      display: none; /* hidden by default */
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: blueviolet;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cart Section -->
+  <div class="cart-box">
+    <h3>Cart</h3>
+    <div class="cart-items" id="cartItems">
+      <p>No items yet</p>
+    </div>
+    <p><strong>Total:</strong> ₹<span id="total">0</span></p>
+    <button onclick="addItem()">+ Add Item</button>
+  </div>
+
+  <!-- Book Now Section -->
+  <div class="book-box">
+    <h3>Book Now</h3>
+    <form id="bookForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <button type="submit" id="bookBtn">Book Now</button>
+    </form>
+    <p class="msg" id="warningMsg">Add item to cart to book</p>
+  </div>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addItem() {
+      cart.push("Service " + (cart.length + 1));
+      total += 100;
+      renderCart();
+      document.getElementById("warningMsg").style.display = "none"; // hide warning after adding
+    }
+
+    function renderCart() {
+      const cartDiv = document.getElementById("cartItems");
+      const totalEl = document.getElementById("total");
+
+      cartDiv.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartDiv.innerHTML = '<p>No items yet</p>';
+        totalEl.textContent = "0";
+      } else {
+        cart.forEach(item => {
+          let p = document.createElement("p");
+          p.textContent = item;
+          cartDiv.appendChild(p);
+        });
+        totalEl.textContent = total;
+      }
+    }
+
+    // Show warning only when clicking input or book button if cart empty
+    const inputs = document.querySelectorAll("#bookForm input, #bookBtn");
+    inputs.forEach(el => {
+      el.addEventListener("focus", () => {
+        if (cart.length === 0) {
+          document.getElementById("warningMsg").style.display = "block";
+        }
+      });
+    });
+
+    // Form submit
+    document.getElementById("bookForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        document.getElementById("warningMsg").style.display = "block";
+        return;
+      }
+      alert("Booking Confirmed for " + document.getElementById("name").value);
+    });
+  </script>
+
+</body>
+</html>
